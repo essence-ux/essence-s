@@ -1,0 +1,58 @@
+/* Palette: change these to recolour the whole site. */
+:root { --canvas: #C1B6D6; }
+/* Soft Lilac. The theme goes on <html> (follows the scroll), or on each section with reduced motion. */
+:root, [data-theme="light"] {
+  --bg: #C1B6D6; --surface: #D8D0E8; --elevated: #E2DBEF; --ink: #1F1436; --muted: #35284D; --subtle: #43355C; --line: #9D8FBB;
+  --accent: #46208C; --accent-2: #741546; --accent-rgb: 70 32 140; --on-accent: #FFFFFF; --glow: #D9C8FF;
+  --shadow: rgb(53 24 110 / .18); --shadow-strong: rgb(53 24 110 / .26); color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #493A63; --surface: #58477A; --elevated: #655289; --ink: #FAF8FF; --muted: #E4DBF5; --subtle: #CFC3E4; --line: #7A68A0;
+  --accent: #D9C8FF; --accent-2: #FFC2DD; --accent-rgb: 186 154 255; --on-accent: #2A1B4A; --glow: #655289;
+  --shadow: rgb(35 20 66 / .28); --shadow-strong: rgb(35 20 66 / .34); color-scheme: dark;
+}
+/* While the canvas is mid-way between the themes, use the strongest violet-ink or white */
+:root[data-mid][data-theme="light"] { --ink: #170B2E; --muted: #170B2E; --subtle: #170B2E; --accent: #170B2E; --accent-2: #170B2E; --on-accent: #FFFFFF; }
+:root[data-mid][data-theme="dark"] { --ink: #FFFFFF; --muted: #FFFFFF; --subtle: #FFFFFF; --accent: #FFFFFF; --accent-2: #FFFFFF; --on-accent: #2A1B4A; }
+:root {
+  --head: 'Anton', Impact, sans-serif; --body: 'Inter', system-ui, sans-serif;
+  --nav-h: 80px; --ease: cubic-bezier(.2, .75, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { font: 400 1rem/1.7 var(--body); color: var(--ink); background: var(--canvas); transition: color .55s var(--ease), background-color .4s ease; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; text-transform: uppercase; line-height: 1.1; }
+h1 { font-size: clamp(2.7rem, 7vw, 6rem); }
+h2 { font-size: clamp(2.6rem, 7vw, 5.5rem); }
+h3 { font-size: 1.5rem; letter-spacing: .01em; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-transform: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+main:focus { outline: none; }
+.container { width: min(1240px, 100% - 3rem); margin-inline: auto; }
+.container-narrow { width: min(900px, 100% - 3rem); }
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 200; background: var(--ink); color: var(--bg); padding: .6rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.eyebrow { color: var(--accent); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin-bottom: .8rem; }
+.lead { font-size: clamp(1.02rem, 1.5vw, 1.18rem); color: var(--muted); max-width: 56ch; }
+
+/* Motion */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.split.reveal { opacity: 1; transform: none; }
+.word { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding-top: .06em; }
+.char { display: inline-block; transform: translateY(115%); transition: transform .7s var(--ease) calc(var(--i) * 22ms); }
+.split.is-visible .char { transform: none; }
+.fade-in { animation: fade .9s var(--ease) .3s both; }
+.fade-in-late { animation-delay: .7s; }
+@keyframes fade { from { opacity: 0; transform: translateY(20px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .char { opacity: 1; transform: none; }
+  .curtain, .cursor { display: none; }
+}
+@media print { .reveal, .char { opacity: 1; transform: none; } .navbar, .curtain, .cursor { display: none; } }
